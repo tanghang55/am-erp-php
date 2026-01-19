@@ -355,3 +355,50 @@ The container path `/data/www` maps to host `app/` directory.
 2. Inject dependencies via constructor
 3. Use service in controllers via DI
 4. Restart server to clear container cache
+
+## Database Configuration ⚠️ IMPORTANT
+
+**MySQL runs on the HOST machine, NOT in Docker container!**
+
+- **Host**: Windows本机（主机）
+- **Access from container**: `host.docker.internal:3306`
+- **Database**: `am-erp`
+- **Username**: `root`
+- **Password**: `321456`
+
+**How to run migrations**:
+```bash
+# On Windows host (本机执行，不在容器内)
+mysql -u root -p321456 am-erp < path/to/migration.sql
+
+# Or using MySQL Workbench/phpMyAdmin on host
+```
+
+**DO NOT** try to run migrations inside PHP container - MySQL is not there!
+
+## Project Progress
+
+Last updated: 2026-01-14
+
+### Completed Modules
+- ✅ Identity (身份认证) - 100%
+- ✅ Catalog (产品目录) - 100% (including images)
+- ✅ Inventory (库存管理) - 100%
+- ✅ Procurement (采购管理) - 100%
+- ✅ Shipping (发货管理) - 100%
+
+### Current State
+- All backend APIs implemented with full CRUD operations
+- Frontend pages created with complete UI
+- CORS configured and working
+- Database migrations ready
+
+### Pending Actions
+- Execute database migrations on host MySQL for new modules (Shipping tables)
+
+## Structure Override (Modules/Common)
+
+Current layout uses module separation:
+- Business modules live under `app/Modules/<Module>/`
+- Business common code lives under `app/Common/`
+- Framework-level folders remain under `app/Controller`, `app/Exception`, `app/Listener`, `app/Middleware`, `app/Model`
